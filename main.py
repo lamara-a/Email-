@@ -126,11 +126,12 @@ class GmailApp(MDApp):
             except Exception:
                 pass  
     def ouvrir_fichiers(self):
-        if platform == "android":
-            debut = "/storage/emulated/0"
-        else:
-            debut = os.path.expanduser("~")
-        self.gestionnaire.show(debut)
+        debut = "/storage/emulated/0" if platform == "android" else os.path.expanduser("~")
+        try:
+            os.listdir(debut)
+            self.gestionnaire.show(debut)
+        except Exception as e:
+            self.root.ids.statut.text = f"Accès refusé : {e}"
 
     def choisir_fichier(self, chemin):
         self.root.ids.fichier.text = chemin
